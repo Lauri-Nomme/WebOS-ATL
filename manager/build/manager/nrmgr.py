@@ -34,6 +34,7 @@ sys.path.insert(0, os.path.join(D, "bin"))
 import apkinfo  # noqa: E402
 import bundleapk  # noqa: E402
 import report  # noqa: E402
+import drm_plugins  # noqa: E402
 import jail_config  # noqa: E402
 import storage_files  # noqa: E402
 import tv_lights  # noqa: E402
@@ -2789,6 +2790,10 @@ def main():
         except OSError:
             pass
     write_general(read_general())  # the General settings' file for the apps' launchers: the defaults, or kept as set
+    try:
+        drm_plugins.refresh(D, RUN)
+    except Exception as e:
+        log("drm_plugins refresh:", repr(e))
     srv = Server(("0.0.0.0", PORT), H)
     url = "http://%s:%d" % (tv_ip(), PORT)
     # the TV window shows the QR code next to the address (written before run/url: a new address makes the window
