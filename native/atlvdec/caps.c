@@ -369,7 +369,14 @@ void caps_write(const char *backend)
 	/* NDL v2 (no Starfish): H.264 and HEVC at the sizes ATL has always declared */
 	if (first && caps.jail_ok && !strcmp(last_backend, "ndl"))
 		PUT("\"h264\":{\"w\":1920,\"h\":1080,\"fps\":60},\"hevc\":{\"w\":1920,\"h\":1080,\"fps\":60}");
-	PUT("},\"tv\":{\"known\":%s", caps.tv_known ? "true" : "false");
+	PUT("}");
+	/* DRM secure-pipeline capability of the Starfish/ACB path. svpVersion is the SVP metadata
+	 * format the TV's Widevine/PlayReady CDM produces on this webOS generation (30 on webOS 4,
+	 * 40 since webOS 5); a provider whose caps need a different version is rejected by ATL. */
+	if (caps.jail_ok && !strcmp(last_backend, "starfish") && caps.webos >= 3)
+		PUT(",\"drm\":{\"securePipeline\":true,\"types\":[\"WIDEVINE_MODULAR\",\"PLAYREADY\"],\"svpVersion\":%d}",
+		    caps.webos <= 4 ? 30 : 40);
+	PUT(",\"tv\":{\"known\":%s", caps.tv_known ? "true" : "false");
 	char t[64];
 	if (tri(t, sizeof(t), "hdr10", caps.hdr10))
 		PUT("%s", t);

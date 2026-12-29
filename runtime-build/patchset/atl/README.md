@@ -47,6 +47,7 @@ use the assembled tree. Patch numbers specify application order.
 | 1660 | A view is drawn again when only the transparency, place or scale of one of its layers changed: Compose menus that fade in |
 | 1670 | Paints and text layouts give their native memory back when nobody uses them any more |
 | 1790 | A video goes on in software when the TV's player fails after the start |
+| 1800 | Generic DRM provider cut-out: Java SPI/loader, native provider ABI, MediaCodec secure-pipeline descriptor and atlvdec DRM fields |
 
 ## Read or compare the source
 
