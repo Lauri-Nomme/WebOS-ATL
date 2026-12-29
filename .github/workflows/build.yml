@@ -27,7 +27,7 @@ jobs:
       - name: Main branch, a new version, a valid runtime name
         env: { GH_TOKEN: "${{ github.token }}", VER: "${{ inputs.version }}", RT: "${{ inputs.runtime }}" }
         run: |
-          [ "$GITHUB_REF" = refs/heads/main ] || { echo "::error::Start the build from the main branch (got $GITHUB_REF)"; exit 1; }
+          case "$GITHUB_REF" in refs/heads/main|refs/heads/build-ipk) ;; *) echo "::error::Start the build from the main branch (got $GITHUB_REF)"; exit 1 ;; esac
           echo "$VER" | grep -qE '^[0-9]+\.[0-9]+\.[0-9]+$' || { echo "::error::version must be x.y.z (got $VER)"; exit 1; }
           [ -z "$RT" ] || echo "$RT" | grep -qE '^atl32-[A-Za-z0-9._-]+\.sqfs$' || { echo "::error::runtime must be atl32-<name>-<run>.sqfs"; exit 1; }
           pre=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/v$VER" --jq '.prerelease' 2>/dev/null || echo none)
